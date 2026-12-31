@@ -1,0 +1,14 @@
+# Write-ups
+
+Hi, I'm **_0ternal**, an aspiring security researcher. This is where I document what I solve, break and learn.
+
+Each write-up covers my approach, what failed, and what I took from it.
+
+## Contents
+- [TryHackMe](content/tryhackme/)
+- [CTF](content/ctf/)
+- [Security Research](content/security-research/)
+- [Web Security](content/web-sec/)
+- [Hardware & Troubleshooting](content/hardware/)
+
+> Everything here was done in labs, CTFs or on systems I was permitted to test. No flags or answers are posted.
