@@ -58,3 +58,63 @@ About the Create Admin Page and the Brute-Force password crack hypothesis (Updat
 About the actual create admin function, It changed the structure I made in my head on what this website does when checking if there is already a user on the database or no.
 ## 1.6
 I stopped because it's already new year so I spent time with my family instead of "locking in" with this even though I'm really intrigued, interested and curious.
+
+# Root Cause
+## Create admin page
+These is what I found using AI to review these codes:
+
+- The Literal code that shows "Create Admin"
+>    var Cf = async () => await B.users.count() > 0
+
+`B` is the Dexie wrapper around IndexedDB — `B.users` is that `users` store you saw in Application tab. `Cf()` just asks: "does _this browser_ have any cached user rows?" Nothing more.
+
+That `Cf()` result feeds straight into the screen router:
+>    n = fa(async () => ({ sessionId: t, user: await Tf(), isNew: !await Cf() }), [t])
+
+`isNew` = true when local `users` is empty → renders the Setup/"Create Admin" screen. `isNew` = false → renders Login.
+
+## The actualy "Create Admin" Function is this:
+> async function Ef(e, t) {
+>   ...
+>   return await B.transaction("rw", B.users, async () => {
+>     if (await Cf()) throw new V("error.ownerExists")
+>     await B.users.add(o)
+>   })
+> }
+
+## Brute-Force Password Cracking
+ - I found out that it has a limiter
+ >  var vf = 5, yf = 6e4  // 5 attempts, 60000ms = 60s lockout
+ > ...
+ > e.failedAttempts += 1
+ > e.failedAttempts >= vf && (e.failedAttempts = 0, e.lockedUntil = Date.now() + yf)
+
+So it really has a limited number of attempts. But it's not showing how many attempt you have in the login page.
+
+# Proof of Concept
+![Create Admin screen](../image/createadminscreen.jpeg)
+
+This screenshot shows the "Create Admin" screen showing up instead of the normal login screen. The text says "This is the first account," which means the app thought there was no admin account yet at that moment. I also checked the IndexedDB (`tindahan-db`) and saw that the `users`, `debts`, and `payments` data were empty at that time, which matches what the screen was saying.
+
+![Not logged in user can't access it offline](../image/notlogged.jpeg)
+
+This screenshot shows that if a user isn't logged in once in the website, it will return them nothing because you can only access it after you logged in. Using the cache to do it.
+
+I don't know yet the exact steps to make this happen again on purpose. This is just what I saw happen during normal use and investigation.
+
+# Remediation
+Based on my findings on this one, the main problem is that the application relies on the browser's local IndexedDB databse to know whether an admin account already exists. This should not be trusted because the local browser data can be empty even when accounts already exists somewhere else. Worse, they changed the data on the local browser itself if it's possible.
+## Recommendations:
+1. Check the admin accounts using the vercel server itself
+2. Restrict the initial admin registration
+   The create admin page should only be available when the server confirms that there is no main admin account has been created yet
+3. Prevent Multiple Admin Registrations
+   Because many admins can often lead to a mess. It will be much easier for an attacker to do a privilege escalation if there are already many admin accounts.
+4. Handle the offline situations properly
+   If the application can't verify if the admin account already exist (Don't trust the local database) because the device is offline or the server is unreachable, it should not automatically show the create admin page.
+## Overall
+The application or website should rely on the server when checking whether an admin account exists, instead of trusting the client's local database. This will prevent users from getting the create admin page.
+
+# What still needs investigation
+1. I haven't established whether the server accepts unauthorized administrator registration when existing administrator accounts are already present.
+2. What happens when that queued registration reaches the server?
