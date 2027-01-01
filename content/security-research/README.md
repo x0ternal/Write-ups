@@ -1,2 +1,3 @@
 # Security Research
-Notes from my own lab experiments and authorized research.
+
+*1. INSECURE ADMIN BOOTSTRAP - CLIENT-SIDE CHECK ALLOWS UNAUTHORIZED ADMIN REGISTRATION*
