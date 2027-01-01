@@ -1,6 +1,6 @@
 # Write-ups
 
-Hi, I'm **_0ternal**, I'm purrson with a witch blood my mum said. This is where I document what I solve, break and learn.
+Hi, I'm **_0ternal / x0ternal**, I'm purrson with a witch blood my mum said. This is where I document what I solve, break and learn.
 
 Each write-up covers my approach, what failed, and what I took from it.
 
