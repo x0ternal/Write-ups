@@ -1,4 +1,4 @@
-# Title: INSECURE ADMIN BOOTSTRAP - CLIENT-SIDE CHECK ALLOWS UNAUTHORIZED ADMIN REGISTRATION
+# INSECURE ADMIN BOOTSTRAP - CLIENT-SIDE CHECK ALLOWS UNAUTHORIZED ADMIN REGISTRATION
 
 ## Little Backstory
 My Big brother who is a former full-stack developer from [REDACTED] company, built a website hosted on Vercel.
