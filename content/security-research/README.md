@@ -1,3 +1,3 @@
 # Security Research
 
-*1. INSECURE ADMIN BOOTSTRAP - CLIENT-SIDE CHECK ALLOWS UNAUTHORIZED ADMIN REGISTRATION*
+*1. [Insecure Admin Bootstrap](Insecure%20Admin%20Bootstrap.md): client-side check allows unauthorized admin registration (Jan 2027)*
