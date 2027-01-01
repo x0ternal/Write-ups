@@ -15,3 +15,6 @@ Each write-up covers my approach, what failed, and what I took from it.
 > From 2027 on, I will be consistent in documenting what I do.
 
 > Everything here was done in labs, CTFs or on systems I was permitted to test. No flags or answers are posted.
+
+# List by date
+1. Security Research: INSECURE ADMIN BOOTSTRAP - [VIEW](content/security-research/Insecure_Admin_Bootstrap.md)
